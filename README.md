@@ -33,4 +33,4 @@ Getting started:
 
 Test:
 - REST: curl "http://localhost:8080/v1/hello/world"
-- gRPC: use grpcurl: grpcurl -plaintext localhost:50051 hello.v1.Greeter/SayHello -d '{"name":"world"}'
+- gRPC: use grpcurl: grpcurl -plaintext -d '{"name":"world"}' localhost:50051 hello.v1.Greeter/SayHello
