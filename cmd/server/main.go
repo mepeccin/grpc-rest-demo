@@ -10,6 +10,7 @@ import (
 	"github.com/grpc-ecosystem/grpc-gateway/v2/runtime"
 	"google.golang.org/grpc"
 	"google.golang.org/grpc/credentials/insecure"
+	"google.golang.org/grpc/reflection"
 
 	hellov1 "example.com/grpc-demo/api/proto/hello/v1"
 	"example.com/grpc-demo/internal/server"
@@ -27,6 +28,8 @@ func runGRPC() (*grpc.Server, net.Listener, error) {
 	}
 	gs := grpc.NewServer()
 	hellov1.RegisterGreeterServer(gs, &server.GreeterServer{})
+	// Enable server reflection for tooling like grpcurl
+	reflection.Register(gs)
 	return gs, lis, nil
 }
 
