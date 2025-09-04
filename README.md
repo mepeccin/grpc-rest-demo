@@ -19,7 +19,7 @@ Getting started:
 
 3) Generate code:
    - Option A (buf):
-     buf mod init
+     buf mod init (skip if buf.yaml already exists)
      buf generate
    - Option B (protoc):
      protoc -I. -I$(go env GOPATH)/pkg/mod -I/path/to/googleapis \
